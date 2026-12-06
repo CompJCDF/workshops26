@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="An interactive data exploration of Star Wars character masses.">
+<title>Star Wars — The Weight Archives</title>
+<style>
+:root{--bg:#080b12;--panel:#111827;--gold:#f5d76e;--muted:#aab4c5;--line:#29364b;--white:#f4f6fb}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 80% 0%,#263149 0,#080b12 42%);color:var(--white);font:16px/1.5 system-ui,-apple-system,Segoe UI,sans-serif}
+main{max-width:1120px;margin:auto;padding:28px 20px 60px}.eyebrow{color:var(--gold);letter-spacing:.18em;text-transform:uppercase;font-size:.75rem;font-weight:800}
+header{display:grid;grid-template-columns:1.1fr .9fr;gap:24px;align-items:center;margin:16px 0 26px}
+h1{font-size:clamp(2.2rem,6vw,4.4rem);line-height:.98;margin:8px 0 14px;letter-spacing:-.045em}
+.lead{color:var(--muted);max-width:580px}.hero-image{width:100%;height:270px;object-fit:cover;object-position:center 35%;border-radius:18px;border:1px solid #46516a;box-shadow:0 18px 60px #0008}
+.jabba-caption{font-size:.75rem;color:var(--muted);margin-top:6px;text-align:right}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:24px 0}
+.stat,.panel{background:linear-gradient(145deg,#151f30,#0e1522);border:1px solid var(--line);border-radius:16px;padding:18px}
+.stat strong{display:block;font-size:1.8rem;color:var(--gold);line-height:1.2}.stat span{color:var(--muted);font-size:.85rem}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:28px 0 16px}.tab{border:1px solid var(--line);background:#111827;color:var(--muted);padding:10px 16px;border-radius:999px;cursor:pointer;font-weight:700}.tab.active{background:var(--gold);color:#17130a;border-color:var(--gold)}
+.section-head{display:flex;justify-content:space-between;gap:12px;align-items:end;margin:16px 0}.section-head h2{margin:0;font-size:1.45rem}.hint{color:var(--muted);font-size:.85rem}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(185px,1fr));gap:12px}
+.character{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px;min-height:120px}.rank{color:var(--gold);font-size:.75rem;font-weight:800;letter-spacing:.1em}.name{font-weight:750;margin:7px 0}.mass{font-size:1.35rem;font-weight:800}.unit{color:var(--muted);font-size:.8rem}
+.jabba-card{display:grid;grid-template-columns:150px 1fr;gap:18px;align-items:center;border-color:#806b37;background:linear-gradient(120deg,#302718,#151b27);margin-bottom:14px}
+.jabba-card img{width:100%;height:130px;object-fit:cover;border-radius:10px}
+.controls{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0}
+input,select{background:#0c1320;color:var(--white);border:1px solid var(--line);border-radius:10px;padding:11px 12px;font:inherit}
+input{flex:1;min-width:200px}
+table{width:100%;border-collapse:collapse;background:#111827;border:1px solid var(--line);border-radius:14px;overflow:hidden}th,td{text-align:left;padding:12px 14px;border-bottom:1px solid var(--line)}th{color:var(--gold);font-size:.8rem;text-transform:uppercase;letter-spacing:.08em}td:last-child,th:last-child{text-align:right}tr:last-child td{border-bottom:0}.hidden{display:none}
+footer{margin-top:26px;color:var(--muted);font-size:.78rem;border-top:1px solid var(--line);padding-top:16px}
+@media(max-width:700px){header{grid-template-columns:1fr}.hero-image{height:220px}.stats{grid-template-columns:1fr 1fr}.jabba-card{grid-template-columns:110px 1fr}.jabba-card img{height:110px}th,td{padding:10px 8px;font-size:.88rem}}
+</style>
+</head>
+<body>
+<main>
+<div class="eyebrow">A data story from a galaxy far, far away</div>
+<header>
+  <div><h1>THE WEIGHT<br><span style="color:var(--gold)">ARCHIVES</span></h1>
+  <p class="lead">Who are the heaviest characters in the Star Wars universe? Explore the recorded character masses in the Star Wars API through an interactive data story.</p></div>
+  <div><img class="hero-image" src="https://lumiere-a.akamaihd.net/v1/images/open-uri20150608-27674-1ow55r6_af11a2b4.jpeg" alt="Jabba the Hutt"><div class="jabba-caption">Jabba the Hutt · Tatooine</div></div>
+</header>
+<div class="stats">
+ <div class="stat"><strong id="total">59</strong><span>characters with recorded mass</span></div>
+ <div class="stat"><strong id="max">1,358 kg</strong><span>highest recorded mass · Jabba</span></div>
+ <div class="stat"><strong id="min">15 kg</strong><span>lowest recorded mass · Ratts Tyerel</span></div>
+</div>
+<div class="tabs">
+ <button class="tab active" data-tab="top">Top 10</button><button class="tab" data-tab="icons">Iconic characters</button><button class="tab" data-tab="all">Explore all 59</button>
+</div>
+<section id="top">
+ <div class="section-head"><h2>The ten heaviest characters</h2><span class="hint">Ranked from highest to lowest mass</span></div>
+ <div class="jabba-card panel"><img src="https://lumiere-a.akamaihd.net/v1/images/open-uri20150608-27674-1ow55r6_af11a2b4.jpeg" alt="Jabba the Hutt"><div><div class="rank">NO. 1 · EXTREME VALUE</div><div class="name" style="font-size:1.25rem">Jabba Desilijic Tiure</div><div class="mass">1,358 kg <span class="unit">— more than eight times the second-place character</span></div></div></div>
+ <div class="cards" id="topCards"></div>
+</section>
+<section id="icons" class="hidden">
+ <div class="section-head"><h2>Iconic characters</h2><span class="hint">A selection for comparison</span></div>
+ <div class="cards" id="iconCards"></div>
+</section>
+<section id="all" class="hidden">
+ <div class="section-head"><h2>Full dataset</h2><span class="hint">59 records with numerical mass values</span></div>
+ <div class="controls"><input id="search" type="search" placeholder="Search for a character…"><select id="sort"><option value="desc">Highest mass first</option><option value="asc">Lowest mass first</option><option value="az">Name A–Z</option></select></div>
+ <div style="overflow-x:auto"><table><thead><tr><th>Rank</th><th>Character</th><th>Mass</th></tr></thead><tbody id="allRows"></tbody></table></div>
+</section>
+<footer>Source: Star Wars API (SWAPI). Only characters with a numerical mass value are included; unknown values are excluded. Masses are displayed in kilograms (kg). Jabba the Hutt image: StarWars.com Databank. This project explores and visualises data retrieved from a public API.</footer>
+</main>
+<script>
+const data = [
+["Jabba Desilijic Tiure",1358],["Grievous",159],["IG-88",140],["Darth Vader",136],["Tarfful",136],["Owen Lars",120],["Bossk",113],["Chewbacca",112],["Jek Tono Porkins",110],["Dexter Jettster",102],["Nute Gunray",90],["Qui-Gon Jinn",89],["Lama Su",88],["Kit Fisto",87],["Gregar Typho",85],["Biggs Darklighter",84],["Anakin Skywalker",84],["Mace Windu",84],["Ackbar",83],["Roos Tarpals",82],["Ki-Adi-Mundi",82],["Han Solo",80],["Darth Maul",80],["Plo Koon",80],["Poggle the Lesser",80],["Dooku",80],["Tion Medon",80],["Lando Calrissian",79],["Lobot",79],["Jango Fett",79],["Raymus Antilles",79],["Boba Fett",78.2],["Luke Skywalker",77],["Obi-Wan Kenobi",77],["Wedge Antilles",77],["C-3PO",75],["Beru Whitesun lars",75],["Palpatine",75],["Greedo",74],["Nien Nunb",68],["Jar Jar Binks",66],["Ben Quadinaros",65],["Shaak Ti",57],["Luminara Unduli",56.2],["Ayla Secura",55],["Zam Wesell",55],["Adi Gallia",50],["Barriss Offee",50],["Leia Organa",49],["Wat Tambor",48],["Sly Moore",48],["Padmé Amidala",45],["Dud Bolt",45],["Sebulba",40],["R2-D2",32],["R5-D4",32],["Wicket Systri Warrick",20],["Yoda",17],["Ratts Tyerel",15]
+];
+const icons = ["Darth Vader","Luke Skywalker","Leia Organa","Yoda","Chewbacca","Han Solo","Obi-Wan Kenobi","R2-D2","C-3PO","Anakin Skywalker","Palpatine","Darth Maul","Boba Fett","Jabba Desilijic Tiure","Qui-Gon Jinn","Padmé Amidala","Mace Windu"];
+const fmt = n => Number.isInteger(n) ? n.toLocaleString("en-GB") : n.toLocaleString("en-GB",{maximumFractionDigits:1});
+const rank = Object.fromEntries([...data].sort((a,b)=>b[1]-a[1]).map((d,i)=>[d[0],i+1]));
+function card(d){return `<article class="character"><div class="rank">#${rank[d[0]]}</div><div class="name">${d[0]}</div><div class="mass">${fmt(d[1])} <span class="unit">kg</span></div></article>`}
+document.getElementById("topCards").innerHTML=data.slice(1,10).map(card).join("");
+document.getElementById("iconCards").innerHTML=icons.map(n=>data.find(d=>d[0]===n)).filter(Boolean).map(card).join("");
+function renderAll(){let q=document.getElementById("search").value.toLowerCase();let s=document.getElementById("sort").value;let rows=data.filter(d=>d[0].toLowerCase().includes(q));if(s==="asc")rows.sort((a,b)=>a[1]-b[1]);else if(s==="az")rows.sort((a,b)=>a[0].localeCompare(b[0]));else rows.sort((a,b)=>b[1]-a[1]);document.getElementById("allRows").innerHTML=rows.map(d=>`<tr><td>#${rank[d[0]]}</td><td>${d[0]}</td><td>${fmt(d[1])} kg</td></tr>`).join("")}
+document.getElementById("search").addEventListener("input",renderAll);document.getElementById("sort").addEventListener("change",renderAll);renderAll();
+document.querySelectorAll(".tab").forEach(btn=>btn.addEventListener("click",()=>{document.querySelectorAll(".tab").forEach(b=>b.classList.toggle("active",b===btn));["top","icons","all"].forEach(id=>document.getElementById(id).classList.toggle("hidden",id!==btn.dataset.tab));}));
+</script>
+</body>
+</html>
