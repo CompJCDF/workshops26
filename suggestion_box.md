@@ -1,3 +1,3 @@
 ### Suggestion box
 
-> What's our suggestion box? :outbox_tray:
+> What's in our suggestion box? :outbox_tray:

@@ -11,4 +11,6 @@ A collection of CompJ activities on Wednesday mornings.
 7. Register of Members' financial interests (Westminster, Senedd), via MySociety.
 8. Scraping websites.
 9. APIs and LLMs.
+10. Linear regression and LSOAs in Wales.
+11. Using streamlit.
 
